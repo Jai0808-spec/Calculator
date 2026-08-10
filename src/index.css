@@ -1,0 +1,110 @@
+:root {
+  --text: #4b5261;
+  --text-h: #10151f;
+  --text-muted: #6b7280;
+  --bg: #f4f6f9;
+  --surface: #ffffff;
+  --border: #e2e5eb;
+  --accent: #1d4ed8;
+  --accent-bg: rgba(29, 78, 216, 0.08);
+  --accent-2: #0f766e;
+  --positive: #0f766e;
+  --negative: #b91c1c;
+  --shadow: rgba(16, 24, 40, 0.06) 0 1px 2px, rgba(16, 24, 40, 0.04) 0 4px 10px;
+
+  --sans: system-ui, "Segoe UI", Roboto, sans-serif;
+  --mono: ui-monospace, Consolas, monospace;
+
+  /* Chart palette — validated categorical order (dataviz skill reference palette) */
+  --chart-surface: #fcfcfb;
+  --chart-series-1: #2a78d6; /* blue */
+  --chart-series-2: #eb6834; /* orange */
+  --chart-series-3: #1baf7a; /* aqua */
+  --chart-series-4: #eda100; /* yellow */
+  --chart-series-5: #e87ba4; /* magenta */
+  --chart-series-6: #008300; /* green */
+  --chart-series-7: #4a3aa7; /* violet */
+  --chart-series-8: #e34948; /* red */
+  --chart-grid: #e1e0d9;
+  --chart-axis: #c3c2b7;
+  --chart-ink: #0b0b0b;
+  --chart-ink-secondary: #52514e;
+  --chart-ink-muted: #898781;
+
+  font: 15px/150% var(--sans);
+  color-scheme: light dark;
+  color: var(--text);
+  background: var(--bg);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --text: #b7bfcc;
+    --text-h: #f3f5f8;
+    --text-muted: #8b94a3;
+    --bg: #0f1218;
+    --surface: #171b23;
+    --border: #262c37;
+    --accent: #5b8def;
+    --accent-bg: rgba(91, 141, 239, 0.14);
+    --accent-2: #34a293;
+    --positive: #34a293;
+    --negative: #f0665e;
+    --shadow: rgba(0, 0, 0, 0.4) 0 1px 2px, rgba(0, 0, 0, 0.3) 0 4px 10px;
+
+    --chart-surface: #1a1a19;
+    --chart-series-1: #3987e5;
+    --chart-series-2: #d95926;
+    --chart-series-3: #199e70;
+    --chart-series-4: #c98500;
+    --chart-series-5: #d55181;
+    --chart-series-6: #008300;
+    --chart-series-7: #9085e9;
+    --chart-series-8: #e66767;
+    --chart-grid: #2c2c2a;
+    --chart-axis: #383835;
+    --chart-ink: #ffffff;
+    --chart-ink-secondary: #c3c2b7;
+    --chart-ink-muted: #898781;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--sans);
+  font-weight: 600;
+  color: var(--text-h);
+}
+
+p {
+  margin: 0;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+button {
+  font-family: var(--sans);
+  cursor: pointer;
+}
+
+input,
+select {
+  font-family: var(--sans);
+  font-size: 14px;
+}
