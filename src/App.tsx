@@ -62,10 +62,32 @@ function App() {
     <div className="app-shell">
       <header className="app-header">
         <div className="app-header__inner">
-          <div>
-            <h1>Multi-Strategy Investment Return Calculator</h1>
-            <p>Model a client's capital across four reinvestment structures, with an auditable, XIRR-correct dashboard.</p>
+          <div className="app-header__title">
+            <svg
+              className="app-header__icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <rect x="4" y="2.5" width="16" height="19" rx="2.5" />
+              <rect x="7" y="5.5" width="10" height="4" rx="0.75" />
+              <circle cx="7.75" cy="13.5" r="0.9" fill="currentColor" stroke="none" />
+              <circle cx="12" cy="13.5" r="0.9" fill="currentColor" stroke="none" />
+              <circle cx="16.25" cy="13.5" r="0.9" fill="currentColor" stroke="none" />
+              <circle cx="7.75" cy="17.25" r="0.9" fill="currentColor" stroke="none" />
+              <circle cx="12" cy="17.25" r="0.9" fill="currentColor" stroke="none" />
+              <circle cx="16.25" cy="17.25" r="0.9" fill="currentColor" stroke="none" />
+            </svg>
+            <div>
+              <h1>Multi-Strategy Investment Return Calculator</h1>
+              <p>Model a client's capital across four reinvestment structures, with an auditable, XIRR-correct dashboard.</p>
+            </div>
           </div>
+          <img src="/logo.webp" alt="Finoptic Capital Services" className="app-header__logo" />
         </div>
       </header>
 

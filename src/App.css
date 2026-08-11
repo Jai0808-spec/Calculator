@@ -5,18 +5,31 @@
 }
 
 .app-header {
-  background: var(--surface);
+  background: var(--header-bg);
   border-bottom: 1px solid var(--border);
 }
 
 .app-header__inner {
-  max-width: 1200px;
+  max-width: 1500px;
   margin: 0 auto;
-  padding: 20px 32px;
+  padding: 10px 32px;
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 16px;
+}
+
+.app-header__title {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.app-header__icon {
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  color: var(--accent);
 }
 
 .app-header h1 {
@@ -27,6 +40,18 @@
 .app-header p {
   color: var(--text-muted);
   font-size: 14px;
+}
+
+.app-header__logo {
+  /* The source file is a wide banner with a lot of empty decorative margin
+     around the actual wordmark — crop into just that center text block
+     instead of shrinking the whole banner, so the company name reads
+     clearly at header size. */
+  height: 76px;
+  width: 172px;
+  object-fit: cover;
+  object-position: 50% 45%;
+  flex-shrink: 0;
 }
 
 .app-layout {
@@ -127,6 +152,7 @@ label {
   font-size: 12.5px;
   color: var(--text-muted);
   font-weight: 500;
+  min-width: 0;
 }
 
 input,
@@ -158,6 +184,7 @@ input:disabled {
   box-shadow: var(--shadow);
   display: flex;
   flex-direction: column;
+  min-width: 0;
   print-color-adjust: exact;
   -webkit-print-color-adjust: exact;
 }
@@ -188,6 +215,7 @@ input:disabled {
   flex-direction: column;
   gap: 12px;
   margin-bottom: 20px;
+  min-width: 0;
 }
 
 .strategy-card {
@@ -451,6 +479,11 @@ h3 {
 @media (max-width: 960px) {
   .app-layout {
     flex-direction: column;
+    /* align-items: flex-start (for the desktop side-by-side row) applies to
+       the cross axis regardless of direction — in column mode that's width,
+       so it was letting .app-main shrink-to-fit its widest descendant
+       instead of stretching to the screen width. Reset it here. */
+    align-items: stretch;
   }
   .app-sidebar {
     width: 100%;
@@ -465,6 +498,52 @@ h3 {
   }
   .pie-charts-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .app-header__inner {
+    padding: 14px 16px;
+    flex-wrap: wrap;
+  }
+  .app-header h1 {
+    font-size: 17px;
+  }
+  .app-header__icon {
+    width: 24px;
+    height: 24px;
+  }
+  .app-header__logo {
+    height: 42px;
+    width: 104px;
+  }
+  .app-layout {
+    padding: 16px 12px 96px;
+    gap: 16px;
+  }
+  .strategy-panel {
+    padding: 16px;
+  }
+  .panel {
+    padding: 14px;
+  }
+  .panel__grid,
+  .strategy-card__grid,
+  .metric-grid {
+    grid-template-columns: 1fr;
+  }
+  .strategy-panel__header h2 {
+    font-size: 16px;
+  }
+  .pie-chart-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .export-report-btn {
+    right: 14px;
+    bottom: 14px;
+    padding: 10px 16px;
+    font-size: 12.5px;
   }
 }
 

@@ -2,7 +2,8 @@
   --text: #4b5261;
   --text-h: #10151f;
   --text-muted: #6b7280;
-  --bg: #f4f6f9;
+  --bg: #ffffff;
+  --header-bg: #f4f6f9;
   --surface: #ffffff;
   --border: #e2e5eb;
   --accent: #1d4ed8;
@@ -31,62 +32,28 @@
   --chart-ink-secondary: #52514e;
   --chart-ink-muted: #898781;
 
-  /* Per-strategy pastel identity — accent borrows the validated chart hues,
-     tint is a soft wash for panel backgrounds/highlights. */
-  --strategy-accent-1: var(--chart-series-1);
-  --strategy-accent-2: var(--chart-series-3);
-  --strategy-accent-3: var(--chart-series-7);
-  --strategy-accent-4: var(--chart-series-4);
-  --strategy-tint-1: #eaf2fd;
-  --strategy-tint-2: #e9f9f2;
-  --strategy-tint-3: #f2ecfb;
-  --strategy-tint-4: #fdf3e3;
+  /* Per-strategy pastel identity — tints are the client-supplied brand
+     pastels; accent is a more saturated pull of the same hue for
+     borders/dots/highlights where the pastel itself wouldn't have contrast. */
+  --strategy-tint-1: #fddfdf; /* rose */
+  --strategy-tint-2: #fcf7de; /* cream */
+  --strategy-tint-3: #defde0; /* mint */
+  --strategy-tint-4: #def3fd; /* sky */
+  --strategy-accent-1: #ef6f8e;
+  --strategy-accent-2: #d9a520;
+  --strategy-accent-3: #35b872;
+  --strategy-accent-4: #2f9bdb;
 
   font: 15px/150% var(--sans);
-  color-scheme: light dark;
+  /* Deliberately light-only: the brand pastels/logo/white background are a
+     fixed design, not meant to flip with the viewer's OS dark-mode setting. */
+  color-scheme: light;
   color: var(--text);
   background: var(--bg);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #b7bfcc;
-    --text-h: #f3f5f8;
-    --text-muted: #8b94a3;
-    --bg: #0f1218;
-    --surface: #171b23;
-    --border: #262c37;
-    --accent: #5b8def;
-    --accent-bg: rgba(91, 141, 239, 0.14);
-    --accent-2: #34a293;
-    --positive: #34a293;
-    --negative: #f0665e;
-    --shadow: rgba(0, 0, 0, 0.4) 0 1px 2px, rgba(0, 0, 0, 0.3) 0 4px 10px;
-
-    --chart-surface: #1a1a19;
-    --chart-series-1: #3987e5;
-    --chart-series-2: #d95926;
-    --chart-series-3: #199e70;
-    --chart-series-4: #c98500;
-    --chart-series-5: #d55181;
-    --chart-series-6: #008300;
-    --chart-series-7: #9085e9;
-    --chart-series-8: #e66767;
-    --chart-grid: #2c2c2a;
-    --chart-axis: #383835;
-    --chart-ink: #ffffff;
-    --chart-ink-secondary: #c3c2b7;
-    --chart-ink-muted: #898781;
-
-    --strategy-tint-1: #16233a;
-    --strategy-tint-2: #132920;
-    --strategy-tint-3: #211934;
-    --strategy-tint-4: #2e2411;
-  }
 }
 
 * {
@@ -127,4 +94,6 @@ input,
 select {
   font-family: var(--sans);
   font-size: 14px;
+  width: 100%;
+  min-width: 0;
 }
