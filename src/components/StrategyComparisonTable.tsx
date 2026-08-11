@@ -23,9 +23,10 @@ export function StrategyComparisonTable({ rows }: StrategyComparisonTableProps) 
             </tr>
           </thead>
           <tbody>
-            {rows.map((r) => (
-              <tr key={r.key}>
+            {rows.map((r, i) => (
+              <tr key={r.key} className={`strategy-row-highlight strategy-row-highlight--${i}`}>
                 <td>
+                  <span className={`strategy-dot strategy-dot--${i}`} />
                   <strong>{r.title}</strong>
                 </td>
                 <td>{formatINR(r.initialAmount)}</td>

@@ -25,10 +25,15 @@ export function buildSharedSettings(): SharedSettings {
   };
 }
 
-/** Merges the shared portfolio-level settings with one panel's strategy-specific state into a runnable config. */
+/**
+ * Merges the shared portfolio-level settings with one panel's strategy-specific
+ * state into a runnable config. Defensively clamps years/cyclesPerYear to a
+ * sane minimum here (not in the input handlers) — inputs are free to sit at 0
+ * or blank while being edited without that ever reaching the simulator.
+ */
 export function buildConfig(shared: SharedSettings, panel: PanelState): PortfolioConfig {
-  const years = panel.years ?? 1;
-  const cyclesPerYear = shared.cyclesPerYear * years;
+  const years = Math.max(1, panel.years ?? 1);
+  const cyclesPerYear = Math.max(1, shared.cyclesPerYear) * years;
   const principal = panel.strategies[0];
   return {
     initialCapital: shared.initialCapital,
@@ -37,7 +42,7 @@ export function buildConfig(shared: SharedSettings, panel: PanelState): Portfoli
     strategies: panel.strategies,
     cycle: {
       strategyId: principal.id,
-      activeDaysPerCycle: principal.investmentDays,
+      activeDaysPerCycle: Math.max(1, principal.investmentDays),
       cycleLengthDays: shared.cycleLengthDays,
       cyclesPerYear,
       idleReturnPct: 0,

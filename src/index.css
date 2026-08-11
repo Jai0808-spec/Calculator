@@ -31,6 +31,17 @@
   --chart-ink-secondary: #52514e;
   --chart-ink-muted: #898781;
 
+  /* Per-strategy pastel identity — accent borrows the validated chart hues,
+     tint is a soft wash for panel backgrounds/highlights. */
+  --strategy-accent-1: var(--chart-series-1);
+  --strategy-accent-2: var(--chart-series-3);
+  --strategy-accent-3: var(--chart-series-7);
+  --strategy-accent-4: var(--chart-series-4);
+  --strategy-tint-1: #eaf2fd;
+  --strategy-tint-2: #e9f9f2;
+  --strategy-tint-3: #f2ecfb;
+  --strategy-tint-4: #fdf3e3;
+
   font: 15px/150% var(--sans);
   color-scheme: light dark;
   color: var(--text);
@@ -70,6 +81,11 @@
     --chart-ink: #ffffff;
     --chart-ink-secondary: #c3c2b7;
     --chart-ink-muted: #898781;
+
+    --strategy-tint-1: #16233a;
+    --strategy-tint-2: #132920;
+    --strategy-tint-3: #211934;
+    --strategy-tint-4: #2e2411;
   }
 }
 
@@ -79,6 +95,10 @@
 
 body {
   margin: 0;
+  /* Keep pastel panel/tag backgrounds when printing/exporting — browsers
+     drop background colors by default in print to save ink. */
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
 }
 
 h1,

@@ -7,8 +7,8 @@ import type { StrategyConfig } from "../engine/types";
 import { diffDays } from "../lib/dates";
 import { formatDate, formatINR, formatPct } from "../lib/format";
 import { buildConfig, type PanelState, type SharedSettings } from "../lib/strategyPresets";
-import { ExportExcelButton } from "./ExportExcelButton";
 import { LedgerTable } from "./LedgerTable";
+import { NumberInput } from "./NumberInput";
 
 interface StrategyPanelProps {
   title: string;
@@ -17,6 +17,7 @@ interface StrategyPanelProps {
   panel: PanelState;
   onPanelChange: (panel: PanelState) => void;
   showYears?: boolean;
+  colorIndex: number;
 }
 
 function MetricCard({ label, value, sub }: { label: string; value: string; sub?: string }) {
@@ -29,7 +30,7 @@ function MetricCard({ label, value, sub }: { label: string; value: string; sub?:
   );
 }
 
-export function StrategyPanel({ title, description, shared, panel, onPanelChange, showYears }: StrategyPanelProps) {
+export function StrategyPanel({ title, description, shared, panel, onPanelChange, showYears, colorIndex }: StrategyPanelProps) {
   const principal = panel.strategies[0];
   const destinations = panel.strategies.slice(1);
   const allocations = panel.growthAllocations;
@@ -38,7 +39,15 @@ export function StrategyPanel({ title, description, shared, panel, onPanelChange
 
   const result = useMemo(() => simulate(config), [config]);
   const days = useMemo(() => diffDays(config.startDate, config.endDate), [config]);
-  const cagrValue = useMemo(() => cagr(config.initialCapital, result.finalPortfolioValue, days), [config, result, days]);
+  // "Final Portfolio Value" shown to the client is total wealth — initial
+  // capital plus every rupee of profit ever generated, whether it's still
+  // invested or was already paid out to the client along the way. This is
+  // deliberately different from result.finalPortfolioValue, which is the
+  // narrower "value of what's still invested" mark used internally to keep
+  // the external cash-flow series (and therefore XIRR) correct — using the
+  // total-wealth figure there would double-count profit already distributed.
+  const totalWealth = config.initialCapital + result.totalProfit;
+  const cagrValue = useMemo(() => cagr(config.initialCapital, totalWealth, days), [config, totalWealth, days]);
   const xirrValue = useMemo(() => {
     try {
       return xirr(getExternalCashFlows(result.ledger));
@@ -63,10 +72,12 @@ export function StrategyPanel({ title, description, shared, panel, onPanelChange
     growthAllocations[index] = { ...growthAllocations[index], splitPct };
     onPanelChange({ ...panel, growthAllocations });
   };
-  const patchYears = (years: number) => onPanelChange({ ...panel, years: Math.max(1, years) });
+  // No clamping here — the field is free to sit at 0 or blank mid-edit;
+  // buildConfig() is what enforces a safe minimum before anything is simulated.
+  const patchYears = (years: number) => onPanelChange({ ...panel, years });
 
   return (
-    <section className="strategy-panel">
+    <section className={`strategy-panel strategy-panel--color-${colorIndex}`}>
       <div className="strategy-panel__header">
         <h2>{title}</h2>
         <p>{description}</p>
@@ -84,26 +95,20 @@ export function StrategyPanel({ title, description, shared, panel, onPanelChange
             </label>
             <label>
               Annual return %
-              <input
-                type="number"
+              <NumberInput
                 step="0.01"
                 value={Number((principal.annualReturnPct * 100).toFixed(6))}
-                onChange={(e) => patchPrincipal({ annualReturnPct: Number(e.target.value) / 100 })}
+                onChange={(v) => patchPrincipal({ annualReturnPct: v / 100 })}
               />
             </label>
             <label>
               Active days per cycle
-              <input
-                type="number"
-                min={1}
-                value={principal.investmentDays}
-                onChange={(e) => patchPrincipal({ investmentDays: Number(e.target.value) })}
-              />
+              <NumberInput min={1} value={principal.investmentDays} onChange={(v) => patchPrincipal({ investmentDays: v })} />
             </label>
             {showYears && (
               <label>
                 Number of years
-                <input type="number" min={1} value={panel.years ?? 1} onChange={(e) => patchYears(Number(e.target.value))} />
+                <NumberInput min={1} value={panel.years ?? 1} onChange={patchYears} />
               </label>
             )}
           </div>
@@ -121,23 +126,21 @@ export function StrategyPanel({ title, description, shared, panel, onPanelChange
               </label>
               <label>
                 Return % p.a.
-                <input
-                  type="number"
+                <NumberInput
                   step="0.01"
                   value={Number((dest.annualReturnPct * 100).toFixed(6))}
-                  onChange={(e) => patchDestination(i, { annualReturnPct: Number(e.target.value) / 100 })}
+                  onChange={(v) => patchDestination(i, { annualReturnPct: v / 100 })}
                 />
               </label>
               {destinations.length > 1 && (
                 <label>
                   Split of profit (%)
-                  <input
-                    type="number"
+                  <NumberInput
                     min={0}
                     max={100}
                     step="1"
                     value={Math.round((allocations[i]?.splitPct ?? 0) * 100)}
-                    onChange={(e) => patchAllocationSplit(i, Number(e.target.value) / 100)}
+                    onChange={(v) => patchAllocationSplit(i, v / 100)}
                   />
                 </label>
               )}
@@ -158,7 +161,7 @@ export function StrategyPanel({ title, description, shared, panel, onPanelChange
       <div className="metric-grid">
         <MetricCard label="Initial Amount" value={formatINR(config.initialCapital)} />
         <MetricCard label="Total Profit" value={formatINR(result.totalProfit)} />
-        <MetricCard label="Final Portfolio Value" value={formatINR(result.finalPortfolioValue)} />
+        <MetricCard label="Final Portfolio Value" value={formatINR(totalWealth)} />
         <MetricCard label="Absolute Return" value={formatPct(absoluteReturn)} />
         <MetricCard label="CAGR" value={formatPct(cagrValue)} sub="Point-to-point growth rate" />
         <MetricCard
@@ -167,8 +170,6 @@ export function StrategyPanel({ title, description, shared, panel, onPanelChange
           sub="Client's true annualised return"
         />
       </div>
-
-      <ExportExcelButton result={result} />
 
       <LedgerTable ledger={result.ledger} strategies={config.strategies} />
     </section>

@@ -25,14 +25,17 @@ export function summarizeStrategy(key: string, title: string, config: PortfolioC
   } catch {
     xirrValue = null;
   }
+  // Matches StrategyPanel's display: total wealth (initial + all profit ever
+  // generated), not the narrower internal mark-to-model value.
+  const totalWealth = config.initialCapital + result.totalProfit;
   return {
     key,
     title,
     initialAmount: config.initialCapital,
     totalProfit: result.totalProfit,
-    finalValue: result.finalPortfolioValue,
+    finalValue: totalWealth,
     absoluteReturnPct: result.totalCapitalInvested > 0 ? result.totalProfit / result.totalCapitalInvested : 0,
-    cagr: cagr(config.initialCapital, result.finalPortfolioValue, days),
+    cagr: cagr(config.initialCapital, totalWealth, days),
     xirr: xirrValue,
   };
 }

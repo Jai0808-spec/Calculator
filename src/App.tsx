@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import "./App.css";
 import { GlobalSettingsPanel } from "./components/GlobalSettingsPanel";
 import { PieChartsPanel } from "./components/PieChartsPanel";
+import { PrintSummary } from "./components/PrintSummary";
 import { StrategyComparisonTable } from "./components/StrategyComparisonTable";
 import { StrategyPanel } from "./components/StrategyPanel";
 import {
@@ -74,7 +75,7 @@ function App() {
         </aside>
 
         <main className="app-main">
-          {PANEL_DEFS.map((p) => (
+          {PANEL_DEFS.map((p, i) => (
             <StrategyPanel
               key={p.key}
               title={p.title}
@@ -82,6 +83,7 @@ function App() {
               shared={shared}
               panel={panels[p.key]}
               showYears={p.showYears}
+              colorIndex={i}
               onPanelChange={(next) => setPanels((c) => ({ ...c, [p.key]: next }))}
             />
           ))}
@@ -91,6 +93,12 @@ function App() {
           <PieChartsPanel shared={shared} panels={PANEL_DEFS.map((p) => ({ key: p.key, title: p.title, panel: panels[p.key] }))} />
         </main>
       </div>
+
+      <PrintSummary initialCapital={shared.initialCapital} summaries={summaries} />
+
+      <button type="button" className="export-report-btn" onClick={() => window.print()}>
+        Export Report
+      </button>
     </div>
   );
 }

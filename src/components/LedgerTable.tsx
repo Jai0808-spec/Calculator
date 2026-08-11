@@ -19,9 +19,12 @@ export function LedgerTable({ ledger, strategies }: LedgerTableProps) {
   const rows = filter === "all" ? ledger : ledger.filter((e) => e.tag === filter);
 
   return (
-    <div className="ledger-table-wrap">
+    <details className="ledger-table-wrap">
+      <summary className="ledger-table__summary">
+        Transaction Ledger <span className="ledger-table__summary-count">({ledger.length} entries)</span>
+      </summary>
+
       <div className="ledger-table__controls">
-        <h3>Transaction Ledger</h3>
         <div className="ledger-filter">
           <button type="button" className={filter === "all" ? "active" : ""} onClick={() => setFilter("all")}>
             All ({ledger.length})
@@ -78,6 +81,6 @@ export function LedgerTable({ ledger, strategies }: LedgerTableProps) {
           </tbody>
         </table>
       </div>
-    </div>
+    </details>
   );
 }

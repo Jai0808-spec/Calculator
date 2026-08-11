@@ -69,7 +69,6 @@
   color: var(--accent);
   font-weight: 600;
   font-size: 13px;
-  margin: 4px 0 20px;
 }
 
 .export-btn:hover:not(:disabled) {
@@ -79,6 +78,27 @@
 .export-btn:disabled {
   opacity: 0.6;
   cursor: not-allowed;
+}
+
+.export-btn--small {
+  padding: 5px 12px;
+  font-size: 11.5px;
+  font-weight: 500;
+  border-color: var(--border);
+  color: var(--text-muted);
+}
+
+.export-btn--small:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: transparent;
+}
+
+.panel-footer-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 12px;
 }
 
 .panel {
@@ -131,13 +151,15 @@ input:disabled {
 
 /* Strategy panels */
 .strategy-panel {
-  background: var(--surface);
+  background: var(--panel-tint, var(--surface));
   border: 1px solid var(--border);
   border-radius: 12px;
   padding: 24px;
   box-shadow: var(--shadow);
   display: flex;
   flex-direction: column;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
 }
 
 .strategy-panel__header {
@@ -172,7 +194,7 @@ input:disabled {
   border: 1px solid var(--border);
   border-radius: 8px;
   padding: 12px;
-  background: var(--bg);
+  background: var(--surface);
 }
 
 .strategy-card__header {
@@ -218,7 +240,7 @@ input:disabled {
   border: 1px solid var(--border);
   border-radius: 8px;
   padding: 14px;
-  background: var(--bg);
+  background: var(--surface);
 }
 
 .metric-card__label {
@@ -300,14 +322,33 @@ h3 {
   border: 1px solid var(--border);
   border-radius: 10px;
   padding: 16px;
-  margin-bottom: 20px;
+  margin-bottom: 12px;
+}
+
+.ledger-table__summary {
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-h);
+  list-style: revert;
+  user-select: none;
+}
+
+.ledger-table-wrap:not([open]) .ledger-table__summary {
+  margin-bottom: 0;
+}
+
+.ledger-table__summary-count {
+  font-weight: 400;
+  color: var(--text-muted);
+  font-size: 13px;
 }
 
 .ledger-table__controls {
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-end;
   align-items: center;
-  margin-bottom: 12px;
+  margin: 12px 0;
 }
 
 .ledger-filter {
@@ -424,5 +465,155 @@ h3 {
   }
   .pie-charts-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+/* Per-strategy pastel identity */
+.strategy-panel--color-0 {
+  --panel-accent: var(--strategy-accent-1);
+  --panel-tint: var(--strategy-tint-1);
+}
+.strategy-panel--color-1 {
+  --panel-accent: var(--strategy-accent-2);
+  --panel-tint: var(--strategy-tint-2);
+}
+.strategy-panel--color-2 {
+  --panel-accent: var(--strategy-accent-3);
+  --panel-tint: var(--strategy-tint-3);
+}
+.strategy-panel--color-3 {
+  --panel-accent: var(--strategy-accent-4);
+  --panel-tint: var(--strategy-tint-4);
+}
+
+.strategy-panel {
+  border-top: 4px solid var(--panel-accent, transparent);
+}
+
+.strategy-dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  margin-right: 7px;
+}
+.strategy-dot--0 {
+  background: var(--strategy-accent-1);
+}
+.strategy-dot--1 {
+  background: var(--strategy-accent-2);
+}
+.strategy-dot--2 {
+  background: var(--strategy-accent-3);
+}
+.strategy-dot--3 {
+  background: var(--strategy-accent-4);
+}
+
+.strategy-row-highlight--0 {
+  background: var(--strategy-tint-1);
+}
+.strategy-row-highlight--1 {
+  background: var(--strategy-tint-2);
+}
+.strategy-row-highlight--2 {
+  background: var(--strategy-tint-3);
+}
+.strategy-row-highlight--3 {
+  background: var(--strategy-tint-4);
+}
+
+/* Single page-level report export */
+.export-report-btn {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 20;
+  padding: 12px 22px;
+  border-radius: 999px;
+  border: none;
+  background: var(--accent);
+  color: white;
+  font-weight: 600;
+  font-size: 13.5px;
+  box-shadow: 0 6px 18px rgba(16, 24, 40, 0.28);
+}
+
+.export-report-btn:hover {
+  filter: brightness(1.08);
+}
+
+.print-summary {
+  display: none;
+}
+
+@page {
+  /* Reclaim as much width as possible for the comparison table — browsers
+     default to ~19mm page margins, which is most of the shortfall. */
+  margin: 8mm;
+}
+
+@media print {
+  .app-header,
+  .app-layout,
+  .export-report-btn {
+    display: none !important;
+  }
+  .print-summary {
+    display: block;
+    padding: 0;
+  }
+  .print-summary h1 {
+    font-size: 20px;
+    margin-bottom: 4px;
+  }
+  .print-summary__initial {
+    color: var(--text-muted);
+    margin-bottom: 20px;
+  }
+  .print-summary__strategy {
+    border-top: 4px solid var(--panel-accent, var(--border));
+    background: var(--panel-tint, transparent);
+    padding: 16px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    break-inside: avoid;
+  }
+  .print-summary__strategy h2 {
+    font-size: 15px;
+    margin-bottom: 10px;
+  }
+
+  /* The comparison table relies on horizontal scroll on screen — a printed
+     page can't scroll, so Chrome silently clips whatever doesn't fit
+     (the last few columns just disappear). Force it to wrap/shrink to the
+     page width instead of overflowing, and drop it out of the boxed "panel"
+     look so the table itself gets the full page width to work with rather
+     than losing space to card padding. */
+  .print-summary .scenario-comparison {
+    padding: 4px 0;
+    border: none;
+    box-shadow: none;
+    border-radius: 0;
+  }
+  .print-summary .ledger-table-scroll {
+    overflow: visible;
+    max-height: none;
+  }
+  .print-summary table {
+    table-layout: auto;
+    width: 100%;
+  }
+  .print-summary th,
+  .print-summary td {
+    /* Wrap at natural word boundaries (e.g. long strategy names) rather than
+       forcing every cell onto one line; overflow-wrap is only a last-resort
+       safety net for a single unbreakable token, so it won't chop numbers
+       like word-break did. Combined with the reclaimed page width above,
+       most numeric cells now just fit on one line without needing it. */
+    white-space: normal;
+    overflow-wrap: break-word;
+    font-size: 10.5px;
+    padding: 5px 6px;
   }
 }

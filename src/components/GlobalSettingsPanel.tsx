@@ -2,6 +2,7 @@ import type { SharedSettings } from "../lib/strategyPresets";
 import { deriveEndDate } from "../lib/dates";
 import { formatDate, fromDateInputValue, toDateInputValue } from "../lib/format";
 import { numberToIndianWords } from "../lib/numberWords";
+import { NumberInput } from "./NumberInput";
 
 interface GlobalSettingsPanelProps {
   shared: SharedSettings;
@@ -9,7 +10,7 @@ interface GlobalSettingsPanelProps {
 }
 
 export function GlobalSettingsPanel({ shared, onChange }: GlobalSettingsPanelProps) {
-  const baselineEndDate = deriveEndDate(shared.startDate, shared.cyclesPerYear, shared.cycleLengthDays);
+  const baselineEndDate = deriveEndDate(shared.startDate, Math.max(1, shared.cyclesPerYear), shared.cycleLengthDays);
 
   return (
     <div className="panel">
@@ -20,11 +21,7 @@ export function GlobalSettingsPanel({ shared, onChange }: GlobalSettingsPanelPro
       <div className="global-settings-grid">
         <label>
           Initial amount (₹)
-          <input
-            type="number"
-            value={shared.initialCapital}
-            onChange={(e) => onChange({ ...shared, initialCapital: Number(e.target.value) })}
-          />
+          <NumberInput value={shared.initialCapital} onChange={(v) => onChange({ ...shared, initialCapital: v })} />
         </label>
         <p className="amount-in-words">{numberToIndianWords(shared.initialCapital)}</p>
 
@@ -38,12 +35,7 @@ export function GlobalSettingsPanel({ shared, onChange }: GlobalSettingsPanelPro
         </label>
         <label>
           Cycles per year
-          <input
-            type="number"
-            min={1}
-            value={shared.cyclesPerYear}
-            onChange={(e) => onChange({ ...shared, cyclesPerYear: Number(e.target.value) })}
-          />
+          <NumberInput min={1} value={shared.cyclesPerYear} onChange={(v) => onChange({ ...shared, cyclesPerYear: v })} />
         </label>
         <label>
           End date (1-year baseline)
