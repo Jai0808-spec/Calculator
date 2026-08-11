@@ -19,7 +19,7 @@ import { summarizeStrategy } from "./lib/strategySummary";
 const PANEL_DEFS = [
   {
     key: "strategy1",
-    title: "Strategy 1: Liquid Fund (direct payout)",
+    title: "Strategy 1: Liquid Fund (Direct Payout)",
     description: "Invest in a Liquid Fund and take the profit out directly every cycle — nothing is reinvested.",
     showYears: false,
   },
