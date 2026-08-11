@@ -116,7 +116,7 @@ function App() {
         </main>
       </div>
 
-      <PrintSummary initialCapital={shared.initialCapital} summaries={summaries} />
+      <PrintSummary shared={shared} summaries={summaries} />
 
       <button type="button" className="export-report-btn" onClick={() => window.print()}>
         Export Report

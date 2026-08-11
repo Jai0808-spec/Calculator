@@ -14,7 +14,7 @@ export function GlobalSettingsPanel({ shared, onChange }: GlobalSettingsPanelPro
 
   return (
     <div className="panel">
-      <h2>Portfolio Settings</h2>
+      <h2>Investment Assumptions</h2>
       <p className="strategy-card__note" style={{ marginBottom: 12 }}>
         Shared across all four strategies below, so they're compared on equal footing.
       </p>

@@ -627,8 +627,10 @@ h3 {
 }
 
 @page {
-  /* Reclaim as much width as possible for the comparison table — browsers
-     default to ~19mm page margins, which is most of the shortfall. */
+  /* Landscape by default — the comparison table and side-by-side metric
+     cards need the width more than they need page height. Also reclaim as
+     much width as possible: browsers default to ~19mm margins. */
+  size: landscape;
   margin: 8mm;
 }
 
@@ -646,21 +648,53 @@ h3 {
     font-size: 20px;
     margin-bottom: 4px;
   }
-  .print-summary__initial {
+  .print-summary__section-title {
+    font-size: 15px;
+    margin: 4px 0 12px;
+  }
+  .print-summary__words {
     color: var(--text-muted);
-    margin-bottom: 20px;
+    font-size: 11px;
+    font-style: italic;
+    margin: 6px 0 20px;
+  }
+  .print-summary__page1 {
+    /* Page 1: assumptions + comparison table. */
+    break-after: page;
+  }
+  .print-summary__page1 .metric-grid {
+    grid-template-columns: repeat(4, 1fr);
+    margin-bottom: 4px;
+  }
+  .print-summary__page2 {
+    break-inside: avoid;
+  }
+  .print-summary__page2 .metric-grid {
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+  }
+  /* Squeeze so all 4 strategy blocks fit on one landscape page. */
+  .print-summary__page2 .metric-card {
+    padding: 8px 10px;
+  }
+  .print-summary__page2 .metric-card__label {
+    font-size: 10px;
+    margin-bottom: 2px;
+  }
+  .print-summary__page2 .metric-card__value {
+    font-size: 15px;
   }
   .print-summary__strategy {
     border-top: 4px solid var(--panel-accent, var(--border));
     background: var(--panel-tint, transparent);
-    padding: 16px;
+    padding: 10px 12px;
     border-radius: 8px;
-    margin-bottom: 20px;
+    margin-bottom: 8px;
     break-inside: avoid;
   }
   .print-summary__strategy h2 {
-    font-size: 15px;
-    margin-bottom: 10px;
+    font-size: 13px;
+    margin-bottom: 6px;
   }
 
   /* The comparison table relies on horizontal scroll on screen — a printed
